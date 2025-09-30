@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: worship_tool_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: worship_tool_db
+      POSTGRES_USER: worship
+      POSTGRES_PASSWORD: worship
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+
+volumes:
+  postgres_data:
