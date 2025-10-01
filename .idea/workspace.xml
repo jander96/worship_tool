@@ -4,50 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="78113df8-243c-44b6-b57c-c24e83042311" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/worship_tool.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/core/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/core/security.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/db/session.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/executor_item_link.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/item_media.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/time_stamp.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/user.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/worship_item.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/models/worship_program.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/services/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/services/program_service.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/data/services/user_service.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/environment.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/routes/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/routes/auth_routes.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/routes/program_routes.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/routes/user_routes.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/__init__.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/auth.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/item_media.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/user.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/worship_item.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/app/presenter/schemes/worship_program.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+    <list default="true" id="78113df8-243c-44b6-b57c-c24e83042311" name="Changes" comment="add user and program services">
+      <change afterPath="$PROJECT_DIR$/app/core/listener.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/data/services/program_item_service.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/app/presenter/routes/program_item_routes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/db/session.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/db/session.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/data/services/program_service.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/data/services/program_service.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/presenter/routes/program_routes.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/presenter/routes/program_routes.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/presenter/schemes/worship_item.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/presenter/schemes/worship_item.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -133,6 +100,28 @@
       <option name="presentableId" value="Default" />
       <updated>1759114159782</updated>
     </task>
+    <task id="LOCAL-00001" summary="init">
+      <option name="closed" value="true" />
+      <created>1759260673636</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1759260673636</updated>
+    </task>
+    <task id="LOCAL-00002" summary="add user and program services">
+      <option name="closed" value="true" />
+      <created>1759260706516</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1759260706516</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="init" />
+    <MESSAGE value="add user and program services" />
+    <option name="LAST_COMMIT_MESSAGE" value="add user and program services" />
   </component>
 </project>

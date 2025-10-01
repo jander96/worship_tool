@@ -6,7 +6,8 @@ from sqlmodel import Session, select
 from app.data.db.session import get_session
 from app.data.models import WorshipProgram
 from app.presenter.schemes.user import UserRead
-from app.presenter.schemes.worship_program import WorshipProgramCreate, WorshipProgramRead, WorshipProgramWithItems
+from app.presenter.schemes.worship_program import WorshipProgramCreate, WorshipProgramRead, WorshipProgramWithItems, \
+    WorshipProgramUpdate
 
 
 class ProgramService:
@@ -36,6 +37,18 @@ class ProgramService:
         if result is None:
             raise HTTPException(status_code=404, detail="Program not found")
         self.session.delete(result)
+        self.session.commit()
+
+    def update_program(self, id: int, program: WorshipProgramUpdate) -> WorshipProgramRead:
+        entity =  self.session.get(WorshipProgram, id)
+        if entity is None:
+            raise HTTPException(status_code=404, detail="Program not found")
+        updated = entity.sqlmodel_update(program.model_dump(exclude_unset=True))
+        self.session.add(updated)
+        self.session.commit()
+        self.session.refresh(updated)
+        return updated
+
 
 
 def get_program_service(

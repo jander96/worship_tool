@@ -1,10 +1,13 @@
+import asyncio
 import os
+import re
 import sys
 from logging.config import fileConfig
 
+import asyncpg
 from alembic import context
 from alembic.config import Config
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlmodel import SQLModel, Session
 from app.environment import environment_settings
 

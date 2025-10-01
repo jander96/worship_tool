@@ -4,7 +4,8 @@ from fastapi_pagination import Page
 from app.data.services.program_service import ProgramService, get_program_service
 from app.presenter.routes.auth_routes import get_current_user
 from app.presenter.schemes.user import UserRead
-from app.presenter.schemes.worship_program import WorshipProgramRead, WorshipProgramCreate, WorshipProgramWithItems
+from app.presenter.schemes.worship_program import WorshipProgramRead, WorshipProgramCreate, WorshipProgramWithItems, \
+    WorshipProgramUpdate
 
 program_router = APIRouter(prefix="/programs", tags=["programs"])
 
@@ -38,3 +39,11 @@ def delete_program(
         service: ProgramService = Depends(get_program_service)
 ):
     return service.delete_program(program_id)
+
+@program_router.put("/{program_id}", response_model=WorshipProgramRead)
+def update_program(
+        program_id: int,
+        program: WorshipProgramUpdate,
+        service: ProgramService = Depends(get_program_service)
+):
+    return service.update_program(program_id, program)

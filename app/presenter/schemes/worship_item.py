@@ -8,6 +8,7 @@ class WorshipItemCreate(BaseModel):
     title: str = Field(max_length=100)
     type: WorshipItemType | None = Field(default=WorshipItemType.SONG)
     priority: int | None = Field(default=None, ge=0)
+    program_id: int = Field(...)
 
 
 class WorshipItemUpdate(BaseModel):
@@ -23,5 +24,4 @@ class WorshipItemRead(BaseModel):
     type: WorshipItemType | None = Field(default=WorshipItemType.SONG)
     priority: int | None = Field(default=None, ge=0)
     is_done: bool
-    author: UserRead
     
