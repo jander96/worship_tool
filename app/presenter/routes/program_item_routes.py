@@ -5,6 +5,8 @@ from fastapi_pagination import Page, paginate
 from app.core.listener import manager
 from app.data.services.program_item_service import ProgramItemService, get_program_item_service
 from app.presenter.routes.auth_routes import get_current_user
+from app.presenter.schemes.executor import ExecutorItem
+from app.presenter.schemes.item_media import ItemMediaRead, ItemMediaCreate, ItemMediaUpdate
 from app.presenter.schemes.user import UserRead
 from app.presenter.schemes.worship_item import WorshipItemCreate, WorshipItemRead, WorshipItemUpdate
 
@@ -71,3 +73,46 @@ def update_item(
     result = service.update_item(item_id, item)
     background_tasks.add_task(service.notify_update, result.program_id)
     return result
+
+
+@item_router.post("/executor")
+async def add_executor_to_item(
+        executor: ExecutorItem,
+        background_tasks: BackgroundTasks,
+        service: ProgramItemService = Depends(get_program_item_service),
+):
+    result = service.add_executor_to_item(executor.item_id, executor.user_id)
+    background_tasks.add_task(service.notify_update, result.program_id)
+
+
+@item_router.delete("/executor")
+async def delete_executor_from_item(
+        executor: ExecutorItem,
+        background_tasks: BackgroundTasks,
+        service: ProgramItemService = Depends(get_program_item_service),
+):
+    result = service.remove_executor_from_item(executor.item_id, executor.user_id)
+    background_tasks.add_task(service.notify_update, result.program_id)
+
+@item_router.post('/media', response_model=ItemMediaRead)
+def add_media_to_item(
+        media: ItemMediaCreate,
+        service: ProgramItemService = Depends(get_program_item_service)
+):
+    return service.add_media_to_item(media)
+
+
+@item_router.put('/media/{item_id}', response_model=ItemMediaRead)
+def update_media_item(
+        item_id: int,
+        media: ItemMediaUpdate,
+        service: ProgramItemService = Depends(get_program_item_service)
+):
+    return service.update_media_item(item_id,media)
+
+@item_router.delete('/media/{item_id}')
+def update_media_item(
+        item_id: int,
+        service: ProgramItemService = Depends(get_program_item_service)
+):
+    return service.delete_media_item(item_id)

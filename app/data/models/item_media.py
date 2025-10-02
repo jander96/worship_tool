@@ -12,11 +12,13 @@ if TYPE_CHECKING:
 class MediaType(str, Enum):
     READING = "reading"
     SONG = "song"
+    CHORDS = "chords"
+    URL = "url"
+    PLAY= "play"
 
 class ItemMediaModel(TimeStampModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     type: MediaType = Field(MediaType.SONG, nullable=False)
-    lyrics: str| None = Field(None, nullable=True)
-    chords: str| None = Field(None, nullable=True)
+    content: str| None = Field(None, nullable=True)
     item_id: int = Field(foreign_key="worshipitem.id", nullable=True)
     worship_item: 'WorshipItem' = Relationship(back_populates='media_items')

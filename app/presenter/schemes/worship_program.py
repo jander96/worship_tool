@@ -17,9 +17,11 @@ class WorshipProgramCreate(WorshipProgramBase):
 
 class WorshipProgramUpdate(WorshipProgramBase):
     pass
+    is_live: bool | None = None
 
 class WorshipProgramRead(WorshipProgramBase):
     id: int
+    is_live: bool
     created_at: datetime
     updated_at: datetime
 

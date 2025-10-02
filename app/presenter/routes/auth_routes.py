@@ -6,7 +6,7 @@ from sqlmodel import Session
 
 from app.core.security import SecurityService, get_security_service, oauth2_scheme
 from app.data.db.session import get_session
-from app.data.models import User
+from app.data.models import User, UserRole
 from app.data.services.user_service import get_user_service, UserService
 from app.presenter.schemes.auth import Token
 from app.presenter.schemes.user import UserRead
@@ -87,6 +87,13 @@ async  def get_current_active_user(
     if not user.is_active:
         raise HTTPException(status_code=400, detail="This user was disabled")
     return  user
+
+async def required_leader(
+        current_user: User = Depends(get_current_active_user)
+):
+    if current_user.role not in [UserRole.WORSHIP_LEADER]:
+        raise HTTPException(status_code=403, detail="Operation not permitted")
+    return current_user
 
 
 @auth_router.get("/me", response_model=UserRead)

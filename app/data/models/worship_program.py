@@ -15,4 +15,5 @@ class WorshipProgram(TimeStampModel, table=True):
     description: str | None = Field(default=None, nullable=True)
     date: datetime | None = Field(default=None, nullable=True)
     author_id: int | None = Field(default=None, nullable=True, foreign_key="user.id")
+    is_live: bool | None = Field(default=False, nullable=True)
     items: list['WorshipItem'] | None = Relationship(back_populates="program")
